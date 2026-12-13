@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <title>FLAPPY PAANA — Kaveri Nagar Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="arcade-shell">
+    <div class="stage-frame">
+      <canvas id="game-canvas" aria-label="Flappy Paana Game Canvas"></canvas>
+
+      <!-- Live HUD Overlay -->
+      <section id="hud-layer" class="hud-layer" hidden>
+        <div class="hud-top">
+          <div id="hud-score" class="score-badge" aria-live="polite">0</div>
+          <button
+            id="hud-sound-btn"
+            class="sound-btn"
+            type="button"
+            aria-label="Mute sound"
+            aria-pressed="true"
+            title="Toggle Sound (M)"
+          >🔊</button>
+        </div>
+
+        <div id="dialogue-bubble" class="dialogue-bubble" hidden>
+          <span id="dialogue-text"></span>
+        </div>
+
+        <div id="ready-hint" class="ready-hint" hidden>
+          <span class="ready-badge">TAP / CLICK / PRESS SPACE TO FLY!</span>
+        </div>
+      </section>
+
+      <!-- Main Menu Overlay (Flying Balaya Layout) -->
+      <section id="menu-screen" class="overlay-screen menu-screen">
+        <div class="menu-card">
+          <span class="menu-eyebrow">KAVERI NAGAR ARCADE</span>
+          <h1 class="title-banner">FLAPPY PAANA</h1>
+
+          <div class="hero-showcase">
+            <div class="cover-card">
+              <img id="menu-hero-photo" src="assets/friend-photo.png" alt="Flappy Paana Hero" />
+            </div>
+            <div class="airways-badge">✈ PAANA AIRWAYS</div>
+          </div>
+
+          <p class="dialogue-callout">Yegareyi paanu</p>
+
+          <div class="best-banner">
+            BEST SCORE: <strong id="menu-best-score">0</strong>
+          </div>
+
+          <div class="menu-actions">
+            <button id="start-btn" class="tap-hint" type="button">
+              ▶ START GAME
+            </button>
+            <button id="menu-sound-btn" class="sound-pill-btn" type="button" aria-pressed="true">
+              🔊 SOUND: ON
+            </button>
+          </div>
+
+          <p class="device-hint">
+            Tap / Click or Press <kbd>SPACE</kbd> to Fly
+          </p>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay (Flying Balaya Layout) -->
+      <section id="gameover-screen" class="overlay-screen gameover-screen" hidden>
+        <div class="fail-card">
+          <div id="new-record-badge" class="new-badge" hidden>
+            ★ NEW RECORD! ★
+          </div>
+
+          <h2 class="fail-title">YOU FAILED!</h2>
+          <p id="gameover-dialogue" class="telugu-fail-sub"></p>
+
+          <div class="fail-img-wrapper">
+            <img id="gameover-photo" src="assets/friend-photo-2.png" alt="Game Over Character" />
+            <span id="gameover-missing-hint" class="img-missing-hint" hidden>friend-photo-2.png</span>
+          </div>
+
+          <div class="scores-row">
+            <div class="score-stat">
+              <span class="stat-label">CURRENT SCORE</span>
+              <span id="final-score" class="stat-value">0</span>
+            </div>
+            <div class="score-stat">
+              <span class="stat-label">BEST SCORE</span>
+              <span id="best-score" class="stat-value">0</span>
+            </div>
+          </div>
+
+          <div class="gameover-actions">
+            <button id="play-again-btn" class="btn-restart" type="button">
+              PLAY AGAIN
+            </button>
+            <button id="home-btn" class="btn-home" type="button">
+              HOME
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
